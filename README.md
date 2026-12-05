@@ -5,11 +5,16 @@
 Belphegor is a clipboard manager that allows you to share your clipboard with other devices on the network\
 <img src="logo.jpg" width="500">
 
+<details>
+<summary>Demo: two nodes, one copy per second, with trace logs</summary>
+
 <img src="docs/demo.gif" width="100%" alt="Two machines syncing the clipboard, with belphegor trace logs from both">
 
 Two independent Wayland compositors, one belphegor each, connected over QUIC. A UUID is copied every
 second on the left and arrives on the right; the lower panes are the unfiltered `--verbose` output of
 both instances.
+
+</details>
 ___
 
 ### Features
