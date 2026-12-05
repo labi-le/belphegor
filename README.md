@@ -15,6 +15,7 @@ second on the left and arrives on the right; the lower panes are the unfiltered 
 both instances.
 
 </details>
+
 ___
 
 ### Features
