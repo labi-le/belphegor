@@ -31,8 +31,11 @@ missing.
 A node identity is stable across restarts, so a reconnect is recognised as the same
 peer: `node.addPeer` closes the stale connection before inserting the new one. The
 insert itself is `sync.Map.LoadOrStore`, so the replacement only takes effect if the
-old entry is already gone. When it is not, the new connection is live but unregistered,
-and broadcasts skip it until the old connection's cleanup deletes the key.
+old entry is already gone. When the old entry is still there, the new peer is never
+stored and nothing re-inserts it later: the old connection's cleanup deletes the key,
+after which the map simply has no entry for that peer. The new connection stays live
+but unregistered for its whole lifetime, so broadcasts never reach it, and its own
+cleanup finds nothing to delete.
 
 ## 2. Identity
 
