@@ -57,7 +57,7 @@
           meta = with pkgs.lib; {
             description = "Belphegor clipboard manager";
             homepage = "https://github.com/labi-le/belphegor";
-            license = licenses.mit;
+            license = licenses.asl20;
             platforms = supportedSystems;
           };
         };
