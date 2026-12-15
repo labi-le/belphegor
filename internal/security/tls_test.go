@@ -30,6 +30,16 @@ func TestMakeTLSConfigNegotiatesHybridKeyExchange(t *testing.T) {
 	}
 }
 
+func TestMakeTLSConfigEmptySecretHandshake(t *testing.T) {
+	t.Parallel()
+
+	clientConfig := makeTLSConfigForSecret(t, "")
+	serverConfig := makeTLSConfigForSecret(t, "")
+
+	clientState, serverState := handshake(t, clientConfig, serverConfig)
+	assertNegotiatedCurve(t, clientState, serverState, tls.X25519MLKEM768)
+}
+
 func TestMakeTLSConfigBackwardCompatibleKeyExchange(t *testing.T) {
 	t.Parallel()
 
