@@ -51,3 +51,4 @@ context.md
 
 # transient benchstat comparison output (baseline.txt is tracked)
 benchmarks/
+.omp
