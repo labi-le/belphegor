@@ -13,7 +13,7 @@
       flake-utils,
     }:
     let
-      version = "3.7.6";
+      version = "3.7.7";
       pname = "belphegor";
       supportedSystems = [
         "x86_64-linux"
@@ -23,11 +23,11 @@
       systemConfigs = {
         x86_64-linux = {
           arch = "linux_amd64";
-          hash = "sha256-ENKSMoigefOFOH0Us6KbkIgPAGVLqx+iLsGu2Md5JlE="; # x86_64-linux
+          hash = "sha256-D+9XgV2NI+Uj9M2yWy1EvYxt43Iy1mpHYmdMxa0QQEU="; # x86_64-linux
         };
         aarch64-linux = {
           arch = "linux_armv6";
-          hash = "sha256-Zq4v8KH3U2ZZtsGGBnkP7LRjW72kWmqwE+n0tvItkcc="; # aarch64-linux
+          hash = "sha256-W9mx54KDD7Ry1XpsnIhRDuVcpKqYtpPPmQMbfKrqEt0="; # aarch64-linux
         };
       };
     in
