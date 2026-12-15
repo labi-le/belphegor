@@ -67,11 +67,6 @@ func MakeTLSConfig(secret string, logger zerolog.Logger) (*tls.Config, error) {
 		NextProtos:         []string{"belphegor"},
 		InsecureSkipVerify: true,
 		MinVersion:         tls.VersionTLS13,
-		CurvePreferences: []tls.CurveID{
-			tls.X25519MLKEM768,
-			tls.X25519,
-			tls.CurveP256,
-		},
 	}
 
 	populateKeyLog(logger, conf)

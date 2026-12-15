@@ -2,44 +2,47 @@ package security_test
 
 import (
 	"crypto/tls"
+	"net"
 	"testing"
 
 	"github.com/labi-le/belphegor/internal/security"
 	"github.com/rs/zerolog"
 )
 
-func TestMakeTLSConfigCurvePreferences(t *testing.T) {
+func TestMakeTLSConfigNegotiatesHybridKeyExchange(t *testing.T) {
 	t.Parallel()
 
-	for _, secret := range []string{"", "test-secret"} {
-		t.Run(secretName(secret), func(t *testing.T) {
-			t.Parallel()
-
-			config, err := security.MakeTLSConfig(secret, zerolog.Nop())
-			if err != nil {
-				t.Fatalf("MakeTLSConfig() error = %v", err)
-			}
-
-			want := []tls.CurveID{
-				tls.X25519MLKEM768,
-				tls.X25519,
-				tls.CurveP256,
-			}
-			if len(config.CurvePreferences) != len(want) {
-				t.Fatalf("CurvePreferences length = %d, want %d", len(config.CurvePreferences), len(want))
-			}
-			for i := range want {
-				if config.CurvePreferences[i] != want[i] {
-					t.Errorf("CurvePreferences[%d] = %v, want %v", i, config.CurvePreferences[i], want[i])
-				}
-			}
-		})
+	clientConfig, err := security.MakeTLSConfig("test-secret", zerolog.Nop())
+	if err != nil {
+		t.Fatalf("MakeTLSConfig(client) error = %v", err)
 	}
-}
-
-func secretName(secret string) string {
-	if secret == "" {
-		return "empty_secret"
+	serverConfig, err := security.MakeTLSConfig("test-secret", zerolog.Nop())
+	if err != nil {
+		t.Fatalf("MakeTLSConfig(server) error = %v", err)
 	}
-	return "shared_secret"
+
+	rawClient, rawServer := net.Pipe()
+	client := tls.Client(rawClient, clientConfig)
+	server := tls.Server(rawServer, serverConfig)
+	t.Cleanup(func() {
+		_ = client.Close()
+		_ = server.Close()
+	})
+
+	errs := make(chan error, 2)
+	go func() { errs <- client.Handshake() }()
+	go func() { errs <- server.Handshake() }()
+
+	for range 2 {
+		if handshakeErr := <-errs; handshakeErr != nil {
+			t.Fatalf("handshake error = %v", handshakeErr)
+		}
+	}
+
+	if got := client.ConnectionState().CurveID; got != tls.X25519MLKEM768 {
+		t.Errorf("client negotiated curve = %v, want %v", got, tls.X25519MLKEM768)
+	}
+	if got := server.ConnectionState().CurveID; got != tls.X25519MLKEM768 {
+		t.Errorf("server negotiated curve = %v, want %v", got, tls.X25519MLKEM768)
+	}
 }
