@@ -1,9 +1,10 @@
-package security
+package security_test
 
 import (
 	"crypto/tls"
 	"testing"
 
+	"github.com/labi-le/belphegor/internal/security"
 	"github.com/rs/zerolog"
 )
 
@@ -14,7 +15,7 @@ func TestMakeTLSConfigCurvePreferences(t *testing.T) {
 		t.Run(secretName(secret), func(t *testing.T) {
 			t.Parallel()
 
-			config, err := MakeTLSConfig(secret, zerolog.Nop())
+			config, err := security.MakeTLSConfig(secret, zerolog.Nop())
 			if err != nil {
 				t.Fatalf("MakeTLSConfig() error = %v", err)
 			}
