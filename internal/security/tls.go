@@ -67,6 +67,7 @@ func MakeTLSConfig(secret string, logger zerolog.Logger) (*tls.Config, error) {
 		NextProtos:         []string{"belphegor"},
 		InsecureSkipVerify: true,
 		MinVersion:         tls.VersionTLS13,
+		ClientAuth:         tls.RequireAnyClientCert,
 	}
 
 	populateKeyLog(logger, conf)
