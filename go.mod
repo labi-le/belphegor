@@ -15,7 +15,7 @@ require (
 	github.com/jezek/xgb v1.3.1
 	github.com/nightlyone/lockfile v1.0.0
 	github.com/planetscale/vtprotobuf v0.6.0
-	github.com/quic-go/quic-go v0.66.0
+	github.com/quic-go/quic-go v0.67.0
 	github.com/rs/zerolog v1.35.1
 	github.com/schollz/peerdiscovery v1.7.6
 	github.com/spf13/pflag v1.1.0
@@ -36,6 +36,6 @@ require (
 	github.com/sergeymakinen/go-bmp v1.0.0 // indirect
 	github.com/sergeymakinen/go-ico v1.0.0 // indirect
 	github.com/tadvi/systray v0.0.0-20190226123456-11a2b8fa57af // indirect
-	golang.org/x/crypto v0.54.0 // indirect
-	golang.org/x/net v0.56.0 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 )
