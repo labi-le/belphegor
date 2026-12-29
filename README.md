@@ -154,6 +154,19 @@ to install service, you need to have PATH in current ENV, otherwise the notifica
 
   </details>
 
+### Troubleshooting
+
+#### Idle QUIC connections drop on Intel Wi-Fi with power-save enabled
+
+On Intel Wi-Fi 6 AX200 (`8086:2723`, `iwlwifi`) with Wi-Fi power-save enabled, idle Belphegor QUIC connections can drop and reconnect every 45 to 90 seconds while the Wi-Fi association stays up. `quic-go` defaults `MaxIdleTimeout` to 30 seconds, and while the station is in power-save, keep-alive UDP packets can be delayed or dropped long enough to hit that timeout.
+
+Disable Wi-Fi power-save for the connection:
+
+- NetworkManager: set `wifi.powersave = 2` in the NetworkManager config, or run `nmcli connection modify <connection> 802-11-wireless.powersave 2`, then restart NetworkManager.
+- NixOS: set `networking.networkmanager.wifi.powersave = false`.
+
+Disabling power-save increases idle Wi-Fi power use, but stops the repeated QUIC reconnects.
+
 ### Limitations
 
 - [the app can't work properly on gnome](https://github.com/labi-le/belphegor/issues/119#issuecomment-3749681212)
